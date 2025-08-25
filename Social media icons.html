@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Social Media Icons</title>
+  <script src="https://kit.fontawesome.com/dd8c49730d.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #f5f5f5;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: background 0.3s ease;
+    }
+
+    #particles-js {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    #themeToggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul li {
+      list-style: none;
+      margin: 20px;
+      position: relative;
+      transition: 0.3s ease;
+    }
+
+    ul li a {
+      display: block;
+      width: 70px;
+      height: 80px;
+      background: #cecaca;
+      text-align: center;
+      padding-left: 20px;
+      transform: rotate(318deg) skew(199deg);
+      transition: 0.5s;
+      box-shadow: -20px 20px 10px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    ul li a .fa {
+      font-size: 40px;
+      line-height: 80px;
+      padding-right: 14px;
+      transition: 0.5s;
+      color: #262626;
+    }
+    ul li a::before,
+    ul li a::after {
+      content: '';
+      position: absolute;
+      background: #8a6f6f;
+    }
+
+    ul li a:before {
+      top: 10px;
+      left: -20px;
+      height: 100%;
+      width: 20px;
+      transform: skewY(-45deg);
+    }
+
+    ul li a:after {
+      bottom: -20px;
+      left: -10px;
+      height: 20px;
+      width: 100%;
+      transform: skewX(-45deg);
+    }
+
+    ul li a:hover {
+      transform: skew(5deg) translate(20px, -50px);
+      animation: pulse 0.6s ease-in-out;
+      box-shadow: 0 0 15px rgba(255,255,255,0.8), -50px 50px 50px rgba(0,0,0,0.5);
+    }
+
+    ul li:hover .fa { color: #fff; }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Hover Backgrounds */
+    ul li:hover:nth-child(1) a { background: #3b5998; }
+    ul li:hover:nth-child(1) a:before { background: #365492; }
+    ul li:hover:nth-child(1) a:after { background: #4a69ad; }
+
+    ul li:hover:nth-child(2) a { background: #00aced; }
+    ul li:hover:nth-child(2) a:before { background: #097aa5; }
+    ul li:hover:nth-child(2) a:after { background: #53b9e0; }
+
+    ul li:hover:nth-child(3) a { background: #dd4b39; }
+    ul li:hover:nth-child(3) a:before { background: #b33a2b; }
+    ul li:hover:nth-child(3) a:after { background: #e66a5a; }
+
+    ul li:hover:nth-child(4) a { background: #e4405f; }
+    ul li:hover:nth-child(4) a:before { background: #d81c3f; }
+    ul li:hover:nth-child(4) a:after { background: #e46880; }
+
+    ul li:hover:nth-child(5) a { background: #25D366; }
+    ul li:hover:nth-child(5) a:before { background: #1ebe5d; }
+    ul li:hover:nth-child(5) a:after { background: #4fe28b; }
+
+    ul li:hover:nth-child(6) a { background: #0088cc; }
+    ul li:hover:nth-child(6) a:before { background: #007bb5; }
+    ul li:hover:nth-child(6) a:after { background: #3ea7e0; }
+
+    ul li:hover:nth-child(7) a { background: #0077b5; }
+    ul li:hover:nth-child(7) a:before { background: #005983; }
+    ul li:hover:nth-child(7) a:after { background: #3392c9; }
+
+    ul:hover li { opacity: 0.2; }
+    ul li:hover { opacity: 1; z-index: 2; }
+
+    ul li:hover::after {
+      content: attr(data-info);
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      font-size: 14px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 1;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .info-box {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #333;
+      text-align: center;
+      min-height: 30px;
+    }
+
+    body.dark {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+
+    body.dark .info-box { color: #fff; }
+    body.dark ul li a .fa { color: #fff; }
+    body.dark ul li a { background-color: #333; }
+    body.dark ul li a:before,
+    body.dark ul li a:after { background: #555; }
+    body.dark ul li:hover::after {
+      background: #f5f5f5;
+      color: #121212;
+    }
+
+    @media (max-width: 768px) {
+      ul { flex-direction: column; }
+      ul li { margin: 15px 0; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <div id="particles-js"></div>
+
+  <button id="themeToggle" title="Toggle theme">☀️</button>
+
+  <ul>
+    <li data-info="Follow us on Facebook"><a href="#"><i class="fa fa-facebook"></i></a></li>
+    <li data-info="Stay updated on Twitter"><a href="#"><i class="fa fa-twitter"></i></a></li>
+    <li data-info="Join our Google+ Community"><a href="#"><i class="fa fa-google-plus"></i></a></li>
+    <li data-info="Follow our Instagram"><a href="#"><i class="fa fa-instagram"></i></a></li>
+    <li data-info="Chat with us on WhatsApp"><a href="#"><i class="fa fa-whatsapp"></i></a></li>
+    <li data-info="Join us on Telegram"><a href="#"><i class="fa fa-telegram"></i></a></li>
+    <li data-info="Connect on LinkedIn"><a href="#"><i class="fa fa-linkedin"></i></a></li>
+  </ul>
+
+  <div class="info-box" id="infoBox"></div>
+
+  <audio id="hoverSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3" preload="auto"></audio>
+
+  <script>
+    const icons = document.querySelectorAll("ul li");
+    const infoBox = document.getElementById("infoBox");
+    const hoverSound = document.getElementById("hoverSound");
+    const toggleBtn = document.getElementById("themeToggle");
+
+    icons.forEach(icon => {
+      icon.addEventListener("mouseenter", () => {
+        infoBox.textContent = icon.getAttribute("data-info");
+        hoverSound.currentTime = 0;
+        hoverSound.play();
+      });
+
+      icon.addEventListener("mouseleave", () => {
+        infoBox.textContent = '';
+      });
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? '🌙' : '☀️';
+    });
+
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 60 },
+        size: { value: 3 },
+        color: { value: "#999999" },
+        line_linked: {
+          enable: true,
+          color: "#cccccc"
+        },
+        move: {
+          enable: true,
+          speed: 1
+        }
+      }
+    });
+  </script>
+</body>
+</html>
